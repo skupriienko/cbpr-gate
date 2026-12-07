@@ -1,0 +1,9 @@
+iso20022-cbpr-vop-gate
+Copyright 2026 Serhii Kupriienko
+
+This product includes software developed for SWIFT CBPR+ ISO 20022
+pacs.008/pain.001 Structured Address & EPC SEPA Verification-of-Payee (VoP)
+pre-flight validation.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE) for the open-source core,
+with optional Commercial License terms (see LICENSE-COMMERCIAL.md) for enterprise deployments.
