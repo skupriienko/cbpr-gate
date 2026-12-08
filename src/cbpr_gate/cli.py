@@ -1,4 +1,4 @@
-"""CLI entrypoint for iso20022-cbpr-vop-gate."""
+"""CLI entrypoint for cbpr-gate."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .models import CBPR_VOP_RULES, ValidationReport
 from .validator import CbprIso20022Validator
 from .vop import VopOutcome, match_payee_name
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 _SELFTEST_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
@@ -74,7 +74,7 @@ def _print_report(report: ValidationReport, *, as_json: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     """Run the SWIFT CBPR+ & EPC SEPA VoP CLI."""
     parser = argparse.ArgumentParser(
-        prog="iso20022-cbpr-vop-gate",
+        prog="cbpr-gate",
         description="SWIFT CBPR+ ISO 20022 & EPC SEPA VoP Pre-Flight Gate",
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -157,11 +157,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "version":
         lic = check_license()
-        payload = {"name": "iso20022-cbpr-vop-gate", "version": VERSION, "license": lic.to_dict()}
+        payload = {"name": "cbpr-gate", "version": VERSION, "license": lic.to_dict()}
         if args.json:
             print(json.dumps(payload, indent=2))
         else:
-            print(f"iso20022-cbpr-vop-gate {VERSION} ({lic.tier})")
+            print(f"cbpr-gate {VERSION} ({lic.tier})")
         return 0
 
     return 1

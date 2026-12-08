@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import random
 
-from iso20022_cbpr_vop_gate import CbprIso20022Validator, match_payee_name, validate_iban
-from iso20022_cbpr_vop_gate.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from cbpr_gate import CbprIso20022Validator, match_payee_name, validate_iban
+from cbpr_gate.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
 
 
 def test_fuzz_xml_and_iban_never_raise() -> None:

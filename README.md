@@ -1,26 +1,47 @@
-# SWIFT CBPR+ ISO 20022 & EPC SEPA VoP Gate (`iso20022-cbpr-vop-gate`)
+# `cbpr-gate`
 
-[![OSS License](https://img.shields.io/static/v1?label=OSS%20License&message=Apache-2.0&color=blue)](LICENSE)
-[![Commercial License](https://img.shields.io/static/v1?label=Commercial&message=Enterprise&color=purple)](LICENSE-COMMERCIAL.md)
-[![Python](https://img.shields.io/static/v1?label=Python&message=3.11%2B&color=blue)](pyproject.toml)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-Zero-dependency pre-flight validator for **SWIFT CBPR+ ISO 20022** (`pacs.008` / `pain.001`) **Structured Addresses**, **UETR UUIDv4**, **IBAN Mod-97-10**, and **EPC SEPA Verification-of-Payee (VoP)** name matching.
+**SWIFT CBPR+ ISO 20022 & EPC VoP Gate** — Stop cross-border wire repairs and SEPA Verification-of-Payee failures before settlement. Validates CBPR+ pacs.008/pain.001 structured addresses, UETR UUIDv4, IBAN mod-97, and EPC VoP matching.
 
-## Features
+## Why This Exists
 
-- **Zero Third-Party Runtime Dependencies**: Pure Python 3.11+ standard library (`dependencies = []`).
-- **SWIFT CBPR+ Structured Address Gate**: Enforces `TownNm` + `Ctry` (ISO 3166-1 alpha-2), rejects unstructured `AdrLine`-only addresses (November 2026 CBPR+ mandate), and flags hybrid `AdrLine` + structured fields when `strict_structured=True`.
-- **UETR & BIC Validation**: Validates SWIFT `UETR` as RFC 4122 UUIDv4 (`^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`) and ISO 9362 `BICFI`/`BIC`.
-- **IBAN ISO 13616 Mod-97-10**: Verifies country-specific IBAN lengths and mod-97-10 checksum `== 1`.
-- **EPC SEPA VoP Name-Match Engine**: Normalizes legal suffixes (`GmbH`, `Ltd`, `SAS`, `BV`, `SA`, `Inc`, diacritics, punctuation) and computes deterministic similarity (`MATCH` >= 0.92, `CLOSE_MATCH` >= 0.72, `NO_MATCH` < 0.72).
-- **CLI & MCP 2026-07-28 Stdio Server**: 6 domain tools + 4 MiB frame guard.
+Banks and payment fintechs incur costly manual wire repairs and instant-payment blocks when SWIFT CBPR+ pacs.008/pain.001 messages lack structured addresses, valid UETR UUIDv4 identifiers, mod-97 IBANs, or EPC Verification-of-Payee name matches.
 
-## Quickstart
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-iso20022-cbpr-vop-gate selftest --json
-iso20022-cbpr-vop-gate audit path/to/pacs008.xml --json
-iso20022-cbpr-vop-gate iban DE89370400440532013000 --json
-iso20022-cbpr-vop-gate vop --submitted "ACME GmbH" --registered "Acme GMBH" --json
-iso20022-cbpr-vop-gate-mcp
+pip install -e .
+cbpr-gate selftest --json
+python examples/quickstart.py
 ```
+
+Key capabilities:
+
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`cbpr-gate-mcp`):** Exposes deterministic validation tools over stdio MCP.
+
+## Technical Architecture & Specialist Reference
+
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/cbpr_gate/__init__.py`: Public Python API (17 exported symbols).
+- `src/cbpr_gate/cli.py`: CLI entrypoint supporting `inspect, iban, vop, rules, selftest, version` subcommands.
+- `src/cbpr_gate/mcp_server.py`: Stdio MCP server entrypoint (`cbpr-gate-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not a SWIFT Alliance / SEPA Gateway:** Validates ISO 20022 messages and VoP rules locally; it does not transmit payments over SWIFT FINplus or TIPS.
+- **Not a Sanctions/AML Screener:** Checks structural ISO 20022, IBAN, UETR, and VoP rules rather than OFAC/EU sanctions lists.
+- **Not a Live Bank Directory:** Validates BIC/IBAN format and VoP fuzzy matching offline.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

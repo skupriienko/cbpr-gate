@@ -1,4 +1,4 @@
-"""Dual-contour license guard for iso20022-cbpr-vop-gate (Apache-2.0 / Commercial)."""
+"""Dual-contour license guard for cbpr-gate (Apache-2.0 / Commercial)."""
 
 from __future__ import annotations
 

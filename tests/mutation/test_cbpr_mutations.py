@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from conftest import VALID_PACS008_XML
 
-from iso20022_cbpr_vop_gate import CbprIso20022Validator
+from cbpr_gate import CbprIso20022Validator
 
 
 @pytest.mark.parametrize(

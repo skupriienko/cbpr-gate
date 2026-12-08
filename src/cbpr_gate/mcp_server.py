@@ -14,7 +14,7 @@ from .vop import match_payee_name
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
-SERVER_NAME = "iso20022-cbpr-vop-gate"
+SERVER_NAME = "cbpr-gate"
 SERVER_VERSION = "1.0.0"
 
 _TOOLS: list[dict[str, Any]] = [
@@ -254,7 +254,7 @@ def serve_stdio(stdin: BinaryIO | None = None, stdout: BinaryIO | None = None) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entrypoint for iso20022-cbpr-vop-gate-mcp."""
+    """Entrypoint for cbpr-gate-mcp."""
     _ = argv
     return serve_stdio()
 

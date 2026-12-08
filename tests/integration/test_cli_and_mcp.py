@@ -8,8 +8,8 @@ from pathlib import Path
 
 from conftest import VALID_PACS008_XML
 
-from iso20022_cbpr_vop_gate.cli import main as cli_main
-from iso20022_cbpr_vop_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from cbpr_gate.cli import main as cli_main
+from cbpr_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:

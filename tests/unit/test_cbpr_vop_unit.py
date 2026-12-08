@@ -7,7 +7,7 @@ import hmac
 
 from conftest import VALID_PACS008_XML
 
-from iso20022_cbpr_vop_gate import (
+from cbpr_gate import (
     CbprIso20022Validator,
     VopOutcome,
     check_license,

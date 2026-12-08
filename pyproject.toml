@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "iso20022-cbpr-vop-gate"
-version = "1.0.0"
-description = "Zero-dependency SWIFT CBPR+ ISO 20022 pacs.008/pain.001 Structured Address, UETR UUIDv4, EPC SEPA Verification-of-Payee (VoP) & IBAN Mod-97 Pre-Flight Gate"
+name = "cbpr-gate"
+version = "1.0.1"
+description = "Stop cross-border wire repairs and SEPA Verification-of-Payee failures before settlement. Validates CBPR+ pacs.008/pain.001 structured addresses, UETR UUIDv4, IBAN mod-97, and EPC VoP matching."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -51,19 +51,19 @@ dev = [
 ]
 
 [project.scripts]
-iso20022-cbpr-vop-gate = "iso20022_cbpr_vop_gate.cli:main"
-iso20022-cbpr-vop-gate-mcp = "iso20022_cbpr_vop_gate.mcp_server:main"
+cbpr-gate = "cbpr_gate.cli:main"
+cbpr-gate-mcp = "cbpr_gate.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/iso20022-cbpr-vop-gate"
-Repository = "https://github.com/skupriienko/iso20022-cbpr-vop-gate.git"
-Issues = "https://github.com/skupriienko/iso20022-cbpr-vop-gate/issues"
+Homepage = "https://github.com/skupriienko/cbpr-gate"
+Repository = "https://github.com/skupriienko/cbpr-gate.git"
+Issues = "https://github.com/skupriienko/cbpr-gate/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-iso20022_cbpr_vop_gate = ["py.typed"]
+cbpr_gate = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -86,3 +86,7 @@ python_version = "3.11"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/cbpr_gate"]
+tests_dir = ["tests"]

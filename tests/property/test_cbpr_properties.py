@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-from iso20022_cbpr_vop_gate import match_payee_name, validate_iban, validate_uetr
+from cbpr_gate import match_payee_name, validate_iban, validate_uetr
 
 
 def test_property_iban_single_digit_error_detected() -> None:
