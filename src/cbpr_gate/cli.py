@@ -14,7 +14,7 @@ from .models import CBPR_VOP_RULES, ValidationReport
 from .validator import CbprIso20022Validator
 from .vop import VopOutcome, match_payee_name
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 _SELFTEST_XML = """<?xml version="1.0" encoding="UTF-8"?>
 <Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08">
