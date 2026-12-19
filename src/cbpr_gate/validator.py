@@ -85,7 +85,7 @@ class CbprIso20022Validator:
             )
 
         try:
-            root = ET.fromstring(text)  # noqa: S314
+            root = ET.fromstring(text)  # noqa: S314  # nosec B314
         except ET.ParseError as exc:
             return ValidationReport(
                 valid=False,
@@ -219,7 +219,7 @@ class CbprIso20022Validator:
         """Inspect ISO 20022 message and return structural summary."""
         report = self.validate_xml_bytes(payload)
         try:
-            root = ET.fromstring(payload.decode("utf-8"))  # noqa: S314
+            root = ET.fromstring(payload.decode("utf-8"))  # noqa: S314  # nosec B314
         except Exception:
             return {"valid_xml": False, "error_count": report.error_count}
 

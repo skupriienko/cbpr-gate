@@ -11,9 +11,30 @@ from typing import Any
 
 _LEGAL_SUFFIXES = frozenset(
     {
-        "gmbh", "ag", "kg", "ohg", "ug", "mbh",
-        "ltd", "limited", "plc", "llp", "inc", "corp", "llc",
-        "sa", "sas", "sarl", "srl", "spa", "bv", "nv", "ab", "oy", "as", "aps",
+        "gmbh",
+        "ag",
+        "kg",
+        "ohg",
+        "ug",
+        "mbh",
+        "ltd",
+        "limited",
+        "plc",
+        "llp",
+        "inc",
+        "corp",
+        "llc",
+        "sa",
+        "sas",
+        "sarl",
+        "srl",
+        "spa",
+        "bv",
+        "nv",
+        "ab",
+        "oy",
+        "as",
+        "aps",
     }
 )
 _PUNCT_RE = re.compile(r"[^a-z0-9\s]+")
