@@ -6,11 +6,11 @@
 
 **SWIFT CBPR+ ISO 20022 & EPC VoP Gate** — Stop cross-border wire repairs and SEPA Verification-of-Payee failures before settlement. Validates CBPR+ pacs.008/pain.001 structured addresses, UETR UUIDv4, IBAN mod-97, and EPC VoP matching.
 
-## Why This Exists
+## The Problem: CBPR+ Wire Repairs & VoP Blocks
 
 Banks and payment fintechs incur costly manual wire repairs and instant-payment blocks when SWIFT CBPR+ pacs.008/pain.001 messages lack structured addresses, valid UETR UUIDv4 identifiers, mod-97 IBANs, or EPC Verification-of-Payee name matches.
 
-## Quickstart & Verified Examples
+## Quickstart
 
 Install editable or from source in Python 3.11+:
 
@@ -35,6 +35,18 @@ See [docs/spec.md](docs/spec.md) for the full technical specification, schema ru
 - `src/cbpr_gate/mcp_server.py`: Stdio MCP server entrypoint (`cbpr-gate-mcp`).
 - `examples/quickstart.py`: Runnable end-to-end verification script.
 - `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## Competitive Comparison Matrix
+
+
+| Dimension | **`cbpr-gate`** | Ad-Hoc Scripts | Commercial SaaS | General Frameworks |
+| :--- | :---: | :---: | :---: | :---: |
+| Local-First / Offline | Yes | Yes | No | Partial |
+| Deterministic Exit Codes | Yes | Inconsistent | Via API | Custom |
+| Structured JSON / SARIF | Yes | Ad-hoc | Yes | Custom |
+| Zero Mandatory Egress | Yes | Yes | Vendor-hosted | Yes |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) for full profiles and citations.
 
 ## When NOT to Use
 
